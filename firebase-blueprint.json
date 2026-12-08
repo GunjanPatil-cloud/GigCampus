@@ -1,0 +1,392 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public student freelancer or client campus profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "college": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "course": { "type": "string", "maxLength": 80 },
+        "branch": { "type": "string", "maxLength": 80 },
+        "graduationYear": { "type": "integer" },
+        "skills": { "type": "array", "description": "Max 15 skills" },
+        "bio": { "type": "string", "maxLength": 1500 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "portfolioItems": { "type": "array", "description": "Max 8 portfolio entries" },
+        "activeMode": { "type": "string", "enum": ["buyer", "seller"] },
+        "isSellerEnabled": { "type": "boolean" },
+        "onboardingComplete": { "type": "boolean" },
+        "isSuspended": { "type": "boolean" },
+        "avgRating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "completedOrders": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "college", "activeMode", "isSellerEnabled", "onboardingComplete", "isSuspended", "avgRating", "reviewCount", "completedOrders", "createdAt", "updatedAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Private PII and role record for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "emailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "emailVerified", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted administrator lookup marker.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Gig": {
+      "title": "Gig",
+      "description": "Fiverr-style student freelance service with Basic, Standard, and Premium packages in INR.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sellerCollege": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "sellerAvatar": { "type": "string", "maxLength": 500 },
+        "title": { "type": "string", "minLength": 6, "maxLength": 120 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 3000 },
+        "tags": { "type": "array", "description": "Max 8 tags" },
+        "coverImage": { "type": "string", "maxLength": 500 },
+        "galleryUrls": { "type": "array", "description": "Max 5 URLs" },
+        "packages": { "type": "object" },
+        "startingPriceInr": { "type": "number" },
+        "minDeliveryDays": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "published", "paused", "flagged"] },
+        "avgRating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "orderCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sellerId", "sellerName", "sellerCollege", "title", "category", "description", "tags", "coverImage", "packages", "startingPriceInr", "minDeliveryDays", "status", "avgRating", "reviewCount", "orderCount", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Upwork-style custom client project seeking student proposals.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 6, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 4000 },
+        "skillsRequired": { "type": "array", "description": "Max 12 skills" },
+        "budgetMinInr": { "type": "number" },
+        "budgetMaxInr": { "type": "number" },
+        "deadline": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "completed", "closed", "flagged"] },
+        "hiredFreelancerId": { "type": "string", "maxLength": 128 },
+        "proposalCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "buyerId", "buyerName", "title", "category", "description", "skillsRequired", "budgetMinInr", "budgetMaxInr", "deadline", "status", "proposalCount", "createdAt", "updatedAt"]
+    },
+    "Proposal": {
+      "title": "Proposal",
+      "description": "Student freelancer bid on a custom project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "freelancerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "freelancerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "freelancerCollege": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "freelancerAvatar": { "type": "string", "maxLength": 500 },
+        "coverLetter": { "type": "string", "minLength": 20, "maxLength": 3000 },
+        "bidAmountInr": { "type": "number" },
+        "deliveryDays": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending", "shortlisted", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "buyerId", "freelancerId", "freelancerName", "freelancerCollege", "coverLetter", "bidAmountInr", "deliveryDays", "status", "createdAt", "updatedAt"]
+    },
+    "ProjectInvitation": {
+      "title": "ProjectInvitation",
+      "description": "Direct project invitation from a buyer to a student freelancer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectTitle": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "freelancerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "projectTitle", "buyerId", "buyerName", "freelancerId", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Marketplace order created from a Gig package or accepted Project proposal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceType": { "type": "string", "enum": ["gig", "project"] },
+        "gigId": { "type": "string", "maxLength": 128 },
+        "packageTier": { "type": "string", "maxLength": 40 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "proposalId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "amountInr": { "type": "number" },
+        "deliveryDays": { "type": "integer" },
+        "maxRevisions": { "type": "integer" },
+        "revisionsUsed": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending_payment", "active", "delivered", "revision_requested", "completed", "disputed", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid_verified", "refunded"] },
+        "razorpayOrderId": { "type": "string", "maxLength": 128 },
+        "razorpayPaymentId": { "type": "string", "maxLength": 128 },
+        "paymentVerificationToken": { "type": "string", "maxLength": 256 },
+        "latestDeliveryNote": { "type": "string", "maxLength": 2000 },
+        "latestDeliveryFileUrl": { "type": "string", "maxLength": 500 },
+        "latestDeliveryFileName": { "type": "string", "maxLength": 200 },
+        "revisionNote": { "type": "string", "maxLength": 1500 },
+        "reviewedByBuyer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sourceType", "title", "buyerId", "buyerName", "sellerId", "sellerName", "amountInr", "deliveryDays", "maxRevisions", "revisionsUsed", "status", "paymentStatus", "reviewedByBuyer", "createdAt", "updatedAt"]
+    },
+    "OrderDelivery": {
+      "title": "OrderDelivery",
+      "description": "Immutable delivery or revision record under an order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["delivery", "revision_request", "approval"] },
+        "note": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "authorId", "kind", "note", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Server-verified Razorpay INR transaction ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amountPaise": { "type": "integer" },
+        "amountInr": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "razorpayOrderId": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "razorpayPaymentId": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "verificationToken": { "type": "string", "minLength": 16, "maxLength": 256 },
+        "mode": { "type": "string", "enum": ["live", "sandbox"] },
+        "status": { "type": "string", "enum": ["verified", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "buyerId", "sellerId", "amountPaise", "amountInr", "currency", "razorpayOrderId", "razorpayPaymentId", "verificationToken", "mode", "status", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Two-party buyer-seller conversation thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantA": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantB": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantAName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "participantBName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "contextTitle": { "type": "string", "maxLength": 160 },
+        "lastMessage": { "type": "string", "maxLength": 300 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantA", "participantB", "participantAName", "participantBName", "lastMessage", "lastMessageAt", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Message inside a buyer-seller conversation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderId", "senderName", "body", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-scoped activity notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["message", "proposal", "order", "review", "dispute", "invitation"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "targetView": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "body", "isRead", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified rating and feedback unlocked strictly after order completion.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gigId": { "type": "string", "maxLength": 128 },
+        "reviewerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reviewerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "revieweeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "reviewerId", "reviewerName", "revieweeId", "rating", "comment", "createdAt"]
+    },
+    "Dispute": {
+      "title": "Dispute",
+      "description": "Order dispute submitted by buyer or seller for admin resolution.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "openedById": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "resolved_release", "resolved_refund", "dismissed"] },
+        "resolutionNote": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "buyerId", "sellerId", "openedById", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report against a gig, project, or user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["gig", "project", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "reason": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["open", "action_taken", "dismissed"] },
+        "adminNote": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "reporterId", "targetType", "targetId", "targetTitle", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public student freelancer and buyer directory profiles (PII-free)."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Private PII and role metadata accessible only to owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted administrator UID registry."
+    },
+    "/gigs/{gigId}": {
+      "schema": { "$ref": "#/entities/Gig" },
+      "description": "Student-published freelance gigs with Basic/Standard/Premium INR packages."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Client-posted custom projects open for student proposals."
+    },
+    "/projects/{projectId}/proposals/{proposalId}": {
+      "schema": { "$ref": "#/entities/Proposal" },
+      "description": "Proposals submitted by student freelancers for a parent project."
+    },
+    "/project_invitations/{invitationId}": {
+      "schema": { "$ref": "#/entities/ProjectInvitation" },
+      "description": "Invitations sent by buyers to specific student freelancers."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Active and historical marketplace orders."
+    },
+    "/orders/{orderId}/deliveries/{deliveryId}": {
+      "schema": { "$ref": "#/entities/OrderDelivery" },
+      "description": "Immutable delivery submissions and revision requests under an order."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Server-verified Razorpay INR transaction receipts."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Buyer-seller messaging rooms."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Real-time messages and file attachments inside a conversation."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped notifications."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified post-completion reviews."
+    },
+    "/disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/Dispute" },
+      "description": "Order disputes escalated for admin resolution."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Content and user moderation reports."
+    }
+  }
+}
