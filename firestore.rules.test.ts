@@ -16,6 +16,10 @@ const assertions: Array<[string, RegExp]> = [
   ['Order payment requires verification token', /paymentVerificationToken is string/],
   ['Temporal integrity checks request.time', /incoming\(\)\.createdAt == request\.time/],
   ['PII isolated in users_private', /match \/users_private\/\{userId\}/],
+  [
+    'Message listing is scoped by parent conversation participants',
+    /match \/messages\/\{msgId\} \{[\s\S]*?allow list: if isSignedIn\(\) &&\s*exists\(\/databases\/\$\(database\)\/documents\/conversations\/\$\(convId\)\) &&\s*\([\s\S]*?get\(\/databases\/\$\(database\)\/documents\/conversations\/\$\(convId\)\)\.data\.participantA == request\.auth\.uid \|\|\s*get\(\/databases\/\$\(database\)\/documents\/conversations\/\$\(convId\)\)\.data\.participantB == request\.auth\.uid/,
+  ],
 ];
 
 for (const [label, pattern] of assertions) {

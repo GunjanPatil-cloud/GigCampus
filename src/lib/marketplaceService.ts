@@ -1013,22 +1013,35 @@ export async function getOrCreateConversation(
   const convId = `conv_${pA.slice(0, 24)}_${pB.slice(0, 24)}`;
 
   const convRef = doc(db, 'conversations', convId);
+  let existingConversation: Conversation | undefined;
   try {
-    const snap = await getDoc(convRef);
-    if (snap.exists()) {
-      return snap.data() as Conversation;
-    }
-    const newConv: Conversation = {
-      id: convId,
-      participantA: pA,
-      participantB: pB,
-      participantAName: nameA.slice(0, 80),
-      participantBName: nameB.slice(0, 80),
-      projectId: context?.projectId || '',
-      orderId: context?.orderId || '',
-      contextTitle: context?.contextTitle?.slice(0, 160) || '',
-      lastMessage: 'Conversation started',
-    };
+    const existingConversations = await getDocs(
+      query(
+        collection(db, 'conversations'),
+        where('participantA', '==', pA),
+        where('participantB', '==', pB)
+      )
+    );
+    existingConversation = existingConversations.docs[0]?.data() as Conversation | undefined;
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, 'conversations');
+  }
+  if (existingConversation) {
+    return existingConversation;
+  }
+
+  const newConv: Conversation = {
+    id: convId,
+    participantA: pA,
+    participantB: pB,
+    participantAName: nameA.slice(0, 80),
+    participantBName: nameB.slice(0, 80),
+    projectId: context?.projectId || '',
+    orderId: context?.orderId || '',
+    contextTitle: context?.contextTitle?.slice(0, 160) || '',
+    lastMessage: 'Conversation started',
+  };
+  try {
     await setDoc(convRef, {
       ...newConv,
       lastMessageAt: serverTimestamp(),

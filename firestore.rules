@@ -854,10 +854,12 @@ service cloud.firestore {
           existing().participantA == request.auth.uid ||
           existing().participantB == request.auth.uid
         );
-        allow list: if isSignedIn() && (
-          resource.data.participantA == request.auth.uid ||
-          resource.data.participantB == request.auth.uid
-        );
+        allow list: if isSignedIn() &&
+          exists(/databases/$(database)/documents/conversations/$(convId)) &&
+          (
+            get(/databases/$(database)/documents/conversations/$(convId)).data.participantA == request.auth.uid ||
+            get(/databases/$(database)/documents/conversations/$(convId)).data.participantB == request.auth.uid
+          );
         allow create: if isVerifiedUser() &&
           isValidId(convId) &&
           isValidId(msgId) &&
