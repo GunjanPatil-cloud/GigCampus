@@ -3,6 +3,7 @@ import {
   User,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   sendEmailVerification,
@@ -205,8 +206,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithGoogle = useCallback(async () => {
     setEmailProviderSetupHint(null);
-    const cred = await signInWithPopup(auth, googleAuthProvider);
-    await ensureUserDocuments(cred.user);
+
+    try {
+      const cred = await signInWithPopup(auth, googleAuthProvider);
+      await ensureUserDocuments(cred.user);
+    } catch (error: any) {
+      if (
+        error.code === 'auth/popup-blocked' ||
+        error.code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        await signInWithRedirect(auth, googleAuthProvider);
+        return;
+      }
+
+      throw error;
+    }
   }, [ensureUserDocuments]);
 
   const handleEmailAuthError = (err: unknown): never => {
