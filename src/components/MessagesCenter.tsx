@@ -48,31 +48,47 @@ export function MessagesCenter({
   const [uploading, setUploading] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (initialConvId) {
       setActiveConvId(initialConvId);
       setTab('chats');
-    } else if (!activeConvId && conversations.length > 0) {
+    }
+  }, [initialConvId]);
+
+  useEffect(() => {
+    if (!activeConvId && conversations.length > 0) {
       setActiveConvId(conversations[0].id);
     }
-  }, [initialConvId, conversations, activeConvId]);
+  }, [conversations, activeConvId]);
 
   const activeConv = conversations.find((c) => c.id === activeConvId) || null;
 
   useEffect(() => {
-    if (!activeConv) {
+    if (!activeConv || !firebaseUser) {
       setMessages([]);
+      setLoadError(null);
       return;
     }
+    const uid = firebaseUser.uid;
+    const participantField =
+      activeConv.participantA === uid ? 'participantA' : 'participantB';
     onJoinRoom(activeConv.id);
-    const unsub = subscribeMessages(activeConv.id, setMessages);
+    setLoadError(null);
+    const unsub = subscribeMessages(
+      activeConv.id,
+      uid,
+      participantField,
+      setMessages,
+      (err) => setLoadError(err.message)
+    );
     return () => {
       onLeaveRoom(activeConv.id);
       unsub();
     };
-  }, [activeConv?.id, onJoinRoom, onLeaveRoom]);
+  }, [activeConv?.id, activeConv?.participantA, firebaseUser?.uid, onJoinRoom, onLeaveRoom]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -305,6 +321,11 @@ export function MessagesCenter({
                 </div>
 
                 <div className="flex-1 p-5 space-y-3 overflow-y-auto max-h-[380px] bg-slate-50">
+                  {loadError && (
+                    <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+                      Could not load messages: {loadError}
+                    </div>
+                  )}
                   {messages.map((m) => {
                     const mine = m.senderId === profile.uid;
                     const safeAttachment = sanitizeUrl(m.attachmentUrl);

@@ -1093,15 +1093,36 @@ export function subscribeConversations(uid: string, cb: (items: Conversation[]) 
   };
 }
 
-export function subscribeMessages(convId: string, cb: (items: Message[]) => void) {
+export function subscribeMessages(
+  convId: string,
+  uid: string,
+  participantField: 'participantA' | 'participantB',
+  cb: (items: Message[]) => void,
+  onError?: (err: Error) => void
+) {
   const q = query(
     collection(db, 'conversations', convId, 'messages'),
-    orderBy('createdAt', 'asc')
+    where(participantField, '==', uid)
   );
   return onSnapshot(
     q,
-    (snap) => cb(snap.docs.map((d) => d.data() as Message)),
-    (err) => handleFirestoreError(err, OperationType.LIST, `conversations/${convId}/messages`)
+    (snap) => {
+      const items = snap.docs
+        .map((d) => d.data() as Message)
+        .sort((a, b) => {
+          const aTime = a.createdAt ? toMillis(a.createdAt) : Number.MAX_SAFE_INTEGER;
+          const bTime = b.createdAt ? toMillis(b.createdAt) : Number.MAX_SAFE_INTEGER;
+          return aTime - bTime;
+        });
+      cb(items);
+    },
+    (err) => {
+      try {
+        handleFirestoreError(err, OperationType.LIST, `conversations/${convId}/messages`);
+      } catch (wrapped) {
+        onError?.(wrapped instanceof Error ? wrapped : new Error(String(wrapped)));
+      }
+    }
   );
 }
 
