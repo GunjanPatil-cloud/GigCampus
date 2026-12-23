@@ -51,7 +51,6 @@ GigCampus aims to bridge this gap by creating a platform where:
 - Node.js
 - npm
 - Firebase project credentials (if required by the configured application)
-- Gemini API key (if using the Gemini integration)
 
 ### 1. Clone the Repository
 
@@ -73,16 +72,13 @@ npm install
 
 ### 4. Configure Environment Variables
 
-Create a `.env.local` file in the project root and use `.env.example` as the complete variable reference:
+Create a `.env.local` file in the project root from the template:
 
-```env
-VITE_FIREBASE_PROJECT_ID=your_project_id
-VITE_FIREBASE_API_KEY=your_firebase_web_api_key
-FIREBASE_PROJECT_ID=your_project_id
-RAZORPAY_KEY_ID=
-RAZORPAY_KEY_SECRET=
-GEMINI_API_KEY=
+```bash
+cp .env.example .env.local
 ```
+
+Then fill in your Firebase web app config and, optionally, your Razorpay keys.
 
 Never commit `.env.local` or real secrets. Firebase web configuration is loaded from environment variables at build time.
 
