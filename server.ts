@@ -8,20 +8,14 @@ import { createServer as createViteServer } from 'vite';
 import { WebSocketServer, WebSocket } from 'ws';
 import { initializeApp, getApps, getApp } from 'firebase-admin/app';
 import { getAuth, DecodedIdToken } from 'firebase-admin/auth';
+import firebaseConfig from './firebase-applet-config.json' with { type: 'json' };
 
-// .env.local takes precedence over .env; real environment variables override both
-dotenv.config({ path: ['.env.local', '.env'] });
-
-const firebaseProjectId =
-  process.env.FIREBASE_PROJECT_ID?.trim() || process.env.VITE_FIREBASE_PROJECT_ID?.trim();
-if (!firebaseProjectId) {
-  throw new Error('Missing FIREBASE_PROJECT_ID. Copy .env.example to .env.local and fill it in.');
-}
+dotenv.config();
 
 // Initialize Firebase Admin ONLY for ID token verification (no IAM required)
 const adminApp = getApps().length
   ? getApp()
-  : initializeApp({ projectId: firebaseProjectId });
+  : initializeApp({ projectId: firebaseConfig.projectId });
 const adminAuth = getAuth(adminApp);
 
 const PORT = 3000;
