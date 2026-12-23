@@ -27,7 +27,7 @@ import {
   OperationType,
 } from '../lib/firebase';
 import { MarketplaceMode, UserPrivateAccount, UserPublicProfile } from '../types/marketplace';
-import firebaseConfig from '../lib/firebaseConfig';
+import firebaseConfig from '../../firebase-applet-config.json';
 
 const BOOTSTRAP_ADMIN_EMAIL = 'gunjanpatilk@gmail.com';
 

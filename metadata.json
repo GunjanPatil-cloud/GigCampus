@@ -1,0 +1,6 @@
+{
+  "name": "GigCampus",
+  "description": "Student-exclusive freelance and micro-gig marketplace for college talent, custom projects, real-time messaging, and Razorpay INR orders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

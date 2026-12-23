@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, Mail, Lock, User, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { OUTPACE_EASE } from './MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
-import firebaseConfig from '../lib/firebaseConfig';
+import firebaseConfig from '../../firebase-applet-config.json';
 
 interface AuthModalProps {
   isOpen: boolean;
